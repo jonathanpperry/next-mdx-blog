@@ -22,10 +22,11 @@
     "next": "^16.2.10",
     "next-mdx-remote": "^6.0.0",
     "next-sitemap": "^4.2.2",
-    "postcss": "8.4.31",
+    "postcss": "^8.5.32",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
     "react-hook-form": "^7.45.4",
+    "react-icons": "^5.7.0",
     "reading-time": "^1.5.0",
     "rehype-autolink-headings": "^6.1.1",
     "rehype-pretty-code": "^0.10.0",
@@ -37,7 +38,7 @@
   "devDependencies": {
     "encoding": "^0.1.13",
     "eslint": "^9.39.5",
-    "sharp": "^0.32.6"
+    "sharp": "^0.35.5"
   },
   "allowScripts": {
     "sharp@0.34.5": true,

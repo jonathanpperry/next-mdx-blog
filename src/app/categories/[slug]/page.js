@@ -1,30 +1,24 @@
 import { getAllBlogs } from "@/lib/blogs";
 import BlogLayoutThree from "@/components/Blog/BlogLayoutThree";
 import Categories from "@/components/Blog/Categories";
-import GithubSlugger from "github-slugger";
+import { slug as slugify } from "github-slugger";
 import { notFound } from "next/navigation";
 
+function getCategories(blogs) {
+  return [
+    ...new Set([
+      "all",
+      ...blogs.flatMap((blog) =>
+        (blog.tags ?? []).map((tag) => slugify(tag)),
+      ),
+    ]),
+  ];
+}
+
 export async function generateStaticParams() {
-  const categories = [];
-  const paths = [{ slug: "all" }];
-  const slugger = new GithubSlugger();
+  const publishedBlogs = getAllBlogs().filter((blog) => blog.isPublished);
 
-  const allBlogs = getAllBlogs();
-
-  allBlogs.forEach((blog) => {
-    if (blog.isPublished) {
-      (blog.tags ?? []).forEach((tag) => {
-        const slugified = slugger.slug(tag);
-
-        if (!categories.includes(slugified)) {
-          categories.push(slugified);
-          paths.push({ slug: slugified });
-        }
-      });
-    }
-  });
-
-  return paths;
+  return getCategories(publishedBlogs).map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }) {
@@ -32,38 +26,26 @@ export async function generateMetadata({ params }) {
 
   return {
     title: `${slug.replaceAll("-", " ")} Blogs`,
-    description: `Learn more about ${
-      slug === "all" ? "web development" : slug
-    } through our collection of expert blogs and tutorials`,
+    description: `Learn more about ${slug === "all" ? "web development" : slug
+      } through our collection of expert blogs and tutorials`,
   };
 }
 
 async function CategoryPage({ params }) {
-  const allBlogs = getAllBlogs();
   const { slug } = await params;
+  const publishedBlogs = getAllBlogs().filter((blog) => blog.isPublished);
+  const allCategories = getCategories(publishedBlogs);
 
-  const allCategories = ["all"];
-  const slugger = new GithubSlugger();
-
-  const blogs = allBlogs.filter((blog) => {
-    return (blog.tags ?? []).some((tag) => {
-      const slugified = slugger.slug(tag);
-
-      if (!allCategories.includes(slugified)) {
-        allCategories.push(slugified);
-      }
-
-      if (slug === "all") {
-        return true;
-      }
-
-      return slugified === slug;
-    });
-  });
-
-  if (!blogs.length && slug !== "all") {
+  if (!allCategories.includes(slug)) {
     notFound();
   }
+
+  const blogs =
+    slug === "all"
+      ? publishedBlogs
+      : publishedBlogs.filter((blog) =>
+        (blog.tags ?? []).some((tag) => slugify(tag) === slug),
+      );
 
   return (
     <article className="mt-12 flex flex-col text-dark">

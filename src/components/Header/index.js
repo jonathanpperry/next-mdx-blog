@@ -1,15 +1,10 @@
 "use client";
 import Link from "next/link";
 import Logo from "./Logo";
-import {
-  DribbbleIcon,
-  GithubIcon,
-  LeetcodeIcon,
-  LinkedinIcon,
-  MoonIcon,
-  SunIcon,
-  TwitterIcon,
-} from "../Icons";
+import { FaXTwitter } from "react-icons/fa6";
+import { FiMoon as MoonIcon, FiSun as SunIcon } from "react-icons/fi";
+import { FaLinkedin, FaGithub, FaDribbble } from "react-icons/fa";
+
 import siteMetadata from "@/utils/siteMetaData";
 import { useThemeSwitch } from "../Hooks/useThemeSwitch";
 import { useState } from "react";
@@ -110,52 +105,71 @@ const Header = () => {
           Contact
         </Link>
         <button
+          type="button"
           onClick={() => setMode(mode === "light" ? "dark" : "light")}
           className={cx(
-            "w-6 h-6 ease ml-2 flex items-center justify-center rounded-full p-1",
+            "w-8 h-8 ml-2 flex items-center justify-center rounded-full",
             mode === "light" ? "bg-dark text-light" : "bg-light text-dark",
           )}
-          aria-label="theme-switcher"
+          aria-label={`Switch to ${mode === "light" ? "dark" : "light"} mode`}
         >
           {mode === "light" ? (
-            <MoonIcon className={"fill-dark"} />
+            <MoonIcon size={20} aria-hidden="true" />
           ) : (
-            <SunIcon className={"fill-dark"} />
+            <SunIcon size={20} aria-hidden="true" />
           )}
-        </button>
-      </nav>
-      <div className=" hidden sm:flex items-center">
+        </button>      </nav>
+      <div className="hidden sm:flex items-center gap-6">
         <a
           href={siteMetadata.linkedin}
-          className="inline-block w-6 h-6 mr-4"
+          className="shrink-0"
           aria-label="Reach out to me via LinkedIn"
           target="_blank"
+          rel="noopener noreferrer"
         >
-          <LinkedinIcon className="hover:scale-125 transition-all ease duration-200" />
+          <FaLinkedin
+            size={24}
+            className="text-[#0076B2] hover:scale-125 transition-transform duration-200"
+          />
         </a>
+
         <a
           href={siteMetadata.twitter}
-          className="inline-block w-6 h-6 mr-4"
-          aria-label="Reach out to me via Twitter"
+          className="shrink-0"
+          aria-label="Follow me on X"
           target="_blank"
+          rel="noopener noreferrer"
         >
-          <TwitterIcon className="hover:scale-125 transition-all ease duration-200" />
+          <FaXTwitter
+            size={24}
+            className="text-dark dark:text-light hover:scale-125 transition-transform duration-200"
+          />
         </a>
+
         <a
           href={siteMetadata.github}
-          className="inline-block w-6 h-6 mr-4"
-          aria-label="Check my profile on Github"
+          className="shrink-0"
+          aria-label="Check my profile on GitHub"
           target="_blank"
+          rel="noopener noreferrer"
         >
-          <GithubIcon className="hover:scale-125 transition-all ease duration-200 dark:fill-light" />
+          <FaGithub
+            size={24}
+            className="text-dark dark:text-light hover:scale-125 transition-transform duration-200"
+          />
         </a>
+
         <a
           href={siteMetadata.dribbble}
-          className="inline-block w-6 h-6 mr-4"
+          className="shrink-0"
           aria-label="Check my profile on Dribbble"
           target="_blank"
+          rel="noopener noreferrer"
         >
-          <DribbbleIcon className="hover:scale-125 transition-all ease duration-200" />
+          <FaDribbble
+            size={24}
+            className="text-[#E74D89] hover:scale-125 transition-transform duration-200"
+          />
         </a>
       </div>
     </header>
