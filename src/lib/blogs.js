@@ -40,5 +40,7 @@ export function getAllBlogs() {
       toc: getTableOfContents(content),
       readingTime: readingTime(content),
     };
-  });
+  })
+    .sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt))
+    ;
 }

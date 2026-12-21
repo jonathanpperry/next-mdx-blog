@@ -74,15 +74,18 @@ export default async function BlogPage({ params }) {
 
   const slugger = new GithubSlugger();
 
-  let imageList = [siteMetadata.socialBanner];
 
-  if (blog.image) {
-    imageList = [
-      blog.image.startsWith("http")
-        ? blog.image
-        : siteMetadata.siteUrl + blog.image,
-    ];
-  }
+  // Default image if the blog post doesn't specify one
+  const defaultImage = "/blogs/default.webp";
+
+  const image = blog?.image || defaultImage;
+
+  const imageList = [
+    image.startsWith("http")
+      ? image
+      : `${siteMetadata.siteUrl}${image}`,
+  ];
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "NewsArticle",

@@ -1,3 +1,4 @@
+
 "use client";
 
 import { createClientComponentClient } from "@supabase/auth-helpers-nextjs";
@@ -8,63 +9,84 @@ const supabase = createClientComponentClient();
 const ViewCounter = ({ slug, noCount = false, showCount = true }) => {
   const [views, setViews] = useState(0);
 
+  // Increment the view count.
   useEffect(() => {
+    if (noCount || !slug) return;
+
+    let cancelled = false;
+
     const incrementView = async () => {
       try {
-        let { error } = await supabase.rpc("increment", {
+        const { error } = await supabase.rpc("increment", {
           slug_text: slug,
         });
-        if (error) {
-          console.error(
-            "Error incrementing view count inside try block:",
-            JSON.stringify(error, null, 2),
-            error,
-          );
+
+        if (error && !cancelled) {
+          console.warn("Unable to increment blog view count:", error.message);
         }
       } catch (error) {
-        console.error(
-          "An error occurred while incrementing the view count: ",
-          error,
-        );
+        if (!cancelled) {
+          console.warn(
+            "Blog view count increment failed:",
+            error.message || error
+          );
+        }
       }
     };
-    if (!noCount) {
-      incrementView();
-    }
+
+    incrementView();
+
+    return () => {
+      cancelled = true;
+    };
   }, [slug, noCount]);
 
+  // Retrieve the current view count.
   useEffect(() => {
+    if (!slug) {
+      return;
+    }
+
+    let cancelled = false;
+
     const getViews = async () => {
       try {
-        let { data, error } = await supabase
+        const { data, error } = await supabase
           .from("views")
           .select("count")
-          .match({ slug: slug })
+          .eq("slug", slug)
           .single();
+
+        if (cancelled) return;
+
         if (error) {
-          console.error(
-            "Error incrementing view count inside try block:",
-            error,
-          );
+          console.warn("Unable to retrieve blog view count:", error.message);
+          setViews(0);
+          return;
         }
 
-        // console.log(data);
-        setViews(data ? data.count : 0);
+        setViews(data?.count ?? 0);
       } catch (error) {
-        console.error(
-          "An error occurred while incrementing the view count: ",
-          error,
-        );
+        if (!cancelled) {
+          console.warn(
+            "Blog view count retrieval failed:",
+            error.message || error
+          );
+          setViews(0);
+        }
       }
     };
+
     getViews();
+
+    return () => {
+      cancelled = true;
+    };
   }, [slug]);
 
-  if (showCount) {
-    return <div>{views} views</div>;
-  } else {
-    return null;
-  }
+  if (!showCount) return null;
+
+  return <div>{views} views</div>;
 };
 
 export default ViewCounter;
