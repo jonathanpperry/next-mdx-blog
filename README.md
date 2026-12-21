@@ -1,4 +1,4 @@
-# Next.js 13 Blog
+# Next.js 16 Blog
 
 For Demo and Final Code checkout following links👇: <br />
 [Nextjs Personal Blog Website Demo](https://create-blog-with-nextjs.vercel.app/) <br />
