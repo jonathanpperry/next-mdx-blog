@@ -2,6 +2,9 @@
 
 const nextConfig = {
   reactStrictMode: true,
+  experimental: {
+    agentUpgrade: false,
+  },
   turbopack: {
     root: __dirname,
   },

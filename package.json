@@ -43,6 +43,7 @@
   "allowScripts": {
     "sharp@0.34.5": true,
     "sharp@0.32.6": true,
-    "unrs-resolver@1.12.2": true
+    "unrs-resolver@1.12.2": true,
+    "fsevents@2.3.3": true
   }
 }

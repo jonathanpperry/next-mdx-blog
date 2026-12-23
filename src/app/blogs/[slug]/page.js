@@ -74,16 +74,13 @@ export default async function BlogPage({ params }) {
 
   const slugger = new GithubSlugger();
 
-
   // Default image if the blog post doesn't specify one
   const defaultImage = "/blogs/default.webp";
 
   const image = blog?.image || defaultImage;
 
   const imageList = [
-    image.startsWith("http")
-      ? image
-      : `${siteMetadata.siteUrl}${image}`,
+    image.startsWith("http") ? image : `${siteMetadata.siteUrl}${image}`,
   ];
 
   const jsonLd = {
@@ -121,14 +118,14 @@ export default async function BlogPage({ params }) {
             </h1>
           </div>
           <div className="absolute top-0 left-0 right-0 bottom-0 h-full bg-dark/60 dark:bg-dark/40" />
-
           <Image
-            src={blog.image}
+            src={blog.image || defaultImage}
             alt={blog.title}
             width={800}
             height={600}
+            loading="eager"
+            fetchPriority="high"
             className="aspect-square w-full h-full object-cover object-center"
-            priority
             sizes="100vw"
           />
         </div>
